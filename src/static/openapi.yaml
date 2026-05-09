@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: CoinCap Crypto Market Data MCP
+  version: 0.1.0
+  description: |
+    Pay-per-call MCP for CoinCap v3 real-time crypto market data (assets, exchanges, rates, history). USDC on Base via x402.
+  contact:
+    email: hello@money-tree.xyz
+servers:
+  - url: https://coincap-mcp.mtree.workers.dev
+paths:
+  /v1/assets:
+    post:
+      summary: Top crypto assets by market cap with current price, supply, market cap, 24h chan
+      operationId: assets_list
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                search: { type: string, example: "bitcoin" }
+                limit: { type: integer, example: 100 }
+                offset: { type: integer, example: 0 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /v1/asset:
+    post:
+      summary: Single-asset spot snapshot (price, supply, market cap, volume) by id/symbol. $0.
+      operationId: asset_get
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: string, example: "bitcoin" }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /v1/asset_history:
+    post:
+      summary: Historical price series for an asset over a window (interval=m1..d1). $0.02.
+      operationId: asset_history
+      x-x402-price-usd: 0.02
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: string, example: "bitcoin" }
+                interval: { type: string, example: "h1" }
+                fromDays: { type: integer, example: 7 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /v1/exchanges:
+    post:
+      summary: Crypto exchanges with volume, trading pairs, percent total volume. $0.005.
+      operationId: exchanges_list
+      x-x402-price-usd: 0.005
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit: { type: integer, example: 50 }
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Success }
+        '503': { description: API key not configured on this deployment }
+
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }

@@ -1,0 +1,114 @@
+{
+  "name": "CoinCap Crypto Market Data MCP",
+  "description": "Pay-per-call MCP for CoinCap v3 real-time crypto market data (assets, exchanges, rates, history). USDC on Base via x402.",
+  "url": "https://coincap-mcp.mtree.workers.dev",
+  "provider": {
+    "organization": "Money Tree",
+    "url": "https://money-tree.xyz"
+  },
+  "version": "0.1.0",
+  "documentationUrl": "https://coincap-mcp.mtree.workers.dev/agent-discovery",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": [
+      "x402"
+    ],
+    "credentials": "Pay-per-call via x402 USDC on Base \u2014 no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "assets-list",
+      "name": "Assets List ($0.005)",
+      "description": "Top crypto assets by market cap with current price, supply, market cap, 24h change. $0.005.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "coincap",
+        "spot",
+        "exchanges",
+        "ohlc"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "asset-get",
+      "name": "Asset Get ($0.005)",
+      "description": "Single-asset spot snapshot (price, supply, market cap, volume) by id/symbol. $0.005.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "coincap",
+        "spot",
+        "exchanges",
+        "ohlc"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "asset-history",
+      "name": "Asset History ($0.02)",
+      "description": "Historical price series for an asset over a window (interval=m1..d1). $0.02.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "coincap",
+        "spot",
+        "exchanges",
+        "ohlc"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "exchanges-list",
+      "name": "Exchanges List ($0.005)",
+      "description": "Crypto exchanges with volume, trading pairs, percent total volume. $0.005.",
+      "tags": [
+        "crypto",
+        "market",
+        "price",
+        "coincap",
+        "spot",
+        "exchanges",
+        "ohlc"
+      ],
+      "examples": [],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}

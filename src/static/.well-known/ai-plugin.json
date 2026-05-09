@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "CoinCap Crypto Market Data MCP",
+  "name_for_model": "coincap_mcp",
+  "description_for_human": "Pay-per-call MCP for CoinCap v3 real-time crypto market data (assets, exchanges, rates, history). USDC on Base via x402.",
+  "description_for_model": "Pay-per-call MCP for CoinCap v3 real-time crypto market data (assets, exchanges, rates, history). USDC on Base via x402. All endpoints return 402 on first call; settle the x402 envelope (USDC on Base, payTo 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de) and retry with X-PAYMENT. Source-of-truth data, no fabrication, no signup.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://coincap-mcp.mtree.workers.dev/openapi.yaml"
+  },
+  "logo_url": "https://coincap-mcp.mtree.workers.dev/agent-discovery",
+  "contact_email": "hello@money-tree.xyz",
+  "legal_info_url": "https://money-tree.xyz/legal"
+}
